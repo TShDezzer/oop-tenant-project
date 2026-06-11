@@ -82,3 +82,77 @@ public:
         std::cout << " -> [Type: Residential | Residents: " << numberOfResidents << "]" << std::endl;
     }
 };
+
+// Short-term resident 
+class ShortTermTenant : public ResidentialTenant {
+private:
+    int stayDays;
+    double cleaningCost;
+
+public:
+    ShortTermTenant(std::string tName, int code, double rentPerDay, int residents, int days, double cleaning)
+        : ResidentialTenant(tName, code, rentPerDay, residents) {
+        setStayDays(days);
+        setCleaningCost(cleaning);
+    }
+
+    int getStayDays() const { return stayDays; }
+    double getCleaningCost() const { return cleaningCost; }
+
+    void setStayDays(int days) {
+        if (days <= 0) {
+            throw std::runtime_error("Stay duration must be at least 1 day.");
+        }
+        stayDays = days;
+    }
+
+    void setCleaningCost(double cleaning) {
+        if (cleaning < 0) {
+            throw std::runtime_error("Cleaning cost cannot be negative.");
+        }
+        cleaningCost = cleaning;
+    }
+
+    //daily rent * days + cleaning fee
+    double calculateTotal() const override {
+        return (rentAmount * stayDays) + cleaningCost;
+    }
+
+    void showContract() const override {
+        Tenant::showContract();
+        std::cout << " -> [Type: Short-Term | Days: " << stayDays 
+                  << " | Total Bill: $" << calculateTotal() << "]" << std::endl;
+    }
+};
+
+// Commercial tenant for business
+class CommercialTenant : public Tenant {
+private:
+    double taxPercent;
+
+public:
+    CommercialTenant(std::string tName, int code, double rent, double tax)
+        : Tenant(tName, code, rent) {
+        setTaxPercent(tax);
+    }
+
+    double getTaxPercent() const { return taxPercent; }
+
+    void setTaxPercent(double tax) {
+        if (tax < 0 || tax > 100) {
+            throw std::runtime_error("Tax percent must be between 0 and 100.");
+        }
+        taxPercent = tax;
+    }
+
+    // base rent + tax percentage
+    double calculateTotal() const override {
+        return rentAmount + (rentAmount * taxPercent / 100.0);
+    }
+
+    void showContract() const override {
+        Tenant::showContract();
+        std::cout << " -> [Type: Commercial | Tax: " << taxPercent 
+                  << "% | Total Bill: $" << calculateTotal() << "]" << std::endl;
+    }
+};
