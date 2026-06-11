@@ -1,0 +1,23 @@
+Topic: Tenant Project
+Author: Arsenii Derkachov
+
+Classes:
+1. Tenant (Base Class)
+   - Variables: name, tenantID, baseRent
+   - Virtual methods: calculateTotalPayment(), displayContract()
+
+2. ResidentialTenant (inherits from Tenant)
+   - Variables: numberOfOccupants
+   - Just standard monthly rent.
+
+3. ShortTermTenant (inherits from ResidentialTenant)
+   - Variables: stayDurationDays, cleaningFee
+   - Overrides calculateTotalPayment() -> rent depends on days + cleaning fee.
+
+4. CommercialTenant (inherits from Tenant)
+   - Variables: taxRate
+   - Overrides calculateTotalPayment() -> baseRent + business tax.
+
+To Do:
+- Add basic try/catch checks (for negative numbers).
+- Write automated tests using assert().
